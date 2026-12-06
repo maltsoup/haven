@@ -7,27 +7,45 @@ work-profile apps. Built for a non-root Moto G 2025 on Android 15.
 
 Latest APK: **[Haven-release.apk](https://github.com/maltsoup/haven/releases/latest/download/Haven-release.apk)**
 
-- Version: 1.2 (versionCode 3)
+- Version: 1.3 (versionCode 4)
 - Package: `com.example.haven`
-- SHA-256: `0990e6181f7f50d3dbe2bcd0f0d47cc88b1a144d79f23d63a62c1e01be7fff24`
-- Signed with the same key as 1.1, so it updates in place.
+- SHA-256: `23b0f7dbc0e92d1b9cfcd6c4ebf0706ec7128940524189f0b42e8e7a69e93494`
+- Signed with the same key as 1.2, so it updates in place.
 
-## Install
+## Dual-PIN test
 
-1. Download the APK on the phone.
-2. Open it and allow installs from the browser/files app if Android asks.
-3. Open **Haven** and set it as the home app.
-4. Long-press the time on the home screen to set the vault PIN.
+1. Install or update the APK.
+2. Open Haven and set a vault PIN if you do not have one.
+3. Open **⋮ → Set home PIN (dual-PIN test)** and choose a different
+   4-digit PIN.
+4. Open **⋮ → Lock Haven now**, turn the screen off, or relaunch Haven.
+5. Enter the **home PIN** to open normal apps. Enter the **vault PIN** to open
+   the hidden/work apps.
 
-See `Haven-INSTALL.txt` for the full setup and the Shelter migration steps.
+The two PINs must be different. The home PIN is optional; remove it from the
+same menu to turn the dual-PIN gate off.
+
+**This is not a system lock screen.** It is an app-level gate. Another
+launcher, Settings, notifications, or clearing Haven's app data can bypass it.
+The OS work-profile PIN is the real boundary for work apps.
+
+## Work profile
+
+Haven 1.2+ can create and own its own Android work profile as a DPC. Android
+allows only one work profile, so moving from Shelter requires removing
+Shelter's profile first — that deletes its apps and data. Haven cannot adopt
+another app's profile. The Shelter-backed mode still works if you do not
+migrate.
+
+Work apps remain visible to Android in Settings, notifications, and recents.
+Haven cannot hide them from the OS.
+
+See `Haven-INSTALL.txt` for full setup and migration steps.
 
 ## Notes
 
-Haven 1.2 can create and own its own Android work profile. Android allows only
-one work profile, so moving from Shelter requires removing Shelter's profile
-first — that deletes its apps and data. Haven cannot adopt another app's
-profile. The Shelter-backed mode still works if you do not migrate.
-
-The vault PIN is an app-level gate. In Haven-owned mode, Android can enforce a
-separate OS work PIN as the stronger boundary. Work apps remain visible to
-Android in Settings, notifications, and recents.
+- Compile, package, and lint checks pass.
+- The dual-PIN gate and the DPC/provisioning path are not runtime-tested here
+  (no device or emulator in the workspace).
+- If something fails on the phone, note the exact screen/step and capture
+  `adb logcat`.
