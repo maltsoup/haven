@@ -9,7 +9,7 @@ Latest APK: **[Haven-release.apk](https://github.com/maltsoup/haven/releases/lat
 
 - Version: 1.3 (versionCode 4)
 - Package: `com.example.haven`
-- SHA-256: `23b0f7dbc0e92d1b9cfcd6c4ebf0706ec7128940524189f0b42e8e7a69e93494`
+- SHA-256: `e890e8aed733ff928ee99ca1bad117a4238136c4bdd60c1352abede3f7ed37e1`
 - Signed with the same key as 1.2, so it updates in place.
 
 ## Dual-PIN test
