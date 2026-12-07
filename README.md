@@ -8,10 +8,28 @@ non-root Moto G 2025 on Android 15.
 
 Latest APK: **[Haven-release.apk](https://github.com/maltsoup/haven/releases/latest/download/Haven-release.apk)**
 
-- Version: 1.5 (versionCode 6)
+- Version: 1.6 (versionCode 7)
 - Package: `com.example.haven`
-- SHA-256: `176e316237ec50a1ee9238ca06b4fffb539678f5983b004bf0e449dae6a11c5c`
-- Signed with the same key as 1.4, so it updates in place.
+- SHA-256: `f75b2b0e1e996448f5abdf7d2a7312797e8f670e1f062edc1db6bcdcb66b4efa`
+- Signed with the same key as 1.5, so it updates in place.
+
+## What's new in 1.6
+
+1.5 could crash in a loop on some phones when the custom lock screen tried to
+show over the keyguard. 1.6 stops that loop:
+
+- The lock-screen activity, its service, and the foreground-service start are
+  guarded. A failure no longer crashes the app repeatedly.
+- After a lock-screen failure, the test turns itself off until you turn it on
+  again.
+- The crash is saved to `Downloads/Haven-crash.txt` (Android 10+) and posted as
+  a **Haven crashed** notification. Tap it to Copy or Share the stack trace.
+- The system bars are now hidden after the layout is attached, and a sticky
+  service restart no longer immediately covers the phone.
+
+If Haven still does not behave, open the **Haven crashed** notification (or
+**Files → Downloads → Haven-crash.txt**) and share the first 20–30 lines,
+especially the `Caused by` and `at com.example.haven...` lines.
 
 ## Custom lock screen (KLCK-style)
 
